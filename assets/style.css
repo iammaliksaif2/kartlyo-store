@@ -91,3 +91,14 @@ img,video{max-width:100%}
  .grid{grid-template-columns:1fr}
  .thumb{height:160px}
 }
+
+/* Category tiles redesign 2027-01-01 */
+.tile{cursor:default;min-height:210px;padding:0;justify-content:flex-end}
+.tile-body{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;width:100%}
+.tile-body .ic{font-size:30px;margin:0;line-height:1}
+.tile-body h3{margin:0;font-size:21px;line-height:1.2;color:#fff}
+.tile-body p{margin:0;font-size:14px;font-weight:500;line-height:1.45;color:rgba(255,255,255,.92)}
+.tile-btn{margin-top:8px;background:#fff;color:#14213d;border:0;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.tile-btn:hover,.tile-btn:focus-visible{background:var(--accent);color:#111;outline:3px solid rgba(255,255,255,.65);outline-offset:2px}
+@media(max-width:768px){.tile{min-height:190px}.tile-body{padding:16px}.tile-body h3{font-size:18px}.tile-body p{font-size:13px}.tile-btn{padding:9px 15px;font-size:14px}}
+@media(max-width:480px){.tile{min-height:180px}.tile-body .ic{font-size:24px}}
