@@ -5,7 +5,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e)
 let cart=store.get('kartlyo_cart',{}),wish=store.get('kartlyo_wish',[]),recent=store.get('kartlyo_recent',[]),compare=store.get('kartlyo_compare',[]);
 const inProducts=location.pathname.includes('/products/');
 const base=inProducts?'../':'';
-function amazon(q){return 'https://www.amazon.com/s?k='+encodeURIComponent(q)}
+function amazon(q){return 'https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag=kartlyo-20'}
 function esc(s){return s.replace(/&/g,'&amp;')}
 function card(p){return `<article class="card"><div class="thumb"><img src="${base}${p.img}" alt="${esc(p.name)} - ${esc(p.cat)} at Kartlyo" width="800" height="1000" loading="lazy">${p.deal?'<span class="badge">DEAL PICK</span>':p.best_seller?'<span class="badge">BEST SELLER</span>':''}</div><div class="body"><span class="cat">${p.cat}</span><h3>${p.name}</h3><p>${p.tag}</p><p class="price">approx. ${p.price}</p><div class="card-actions"><button class="add" onclick="addCart(${p.id})">Add to Cart</button><a href="${base}products/${p.slug}.html">View Details</a><button class="wish ${wish.includes(p.id)?'on':''}" onclick="toggleWish(${p.id})" aria-label="Wishlist">♥</button><button onclick="toggleCompare(${p.id})">Compare</button></div><a class="buy" href="${amazon(p.q)}" target="_blank" rel="nofollow sponsored noopener">Buy Now</a></div></article>`}
 function saveAll(){store.set('kartlyo_cart',cart);store.set('kartlyo_wish',wish);store.set('kartlyo_recent',recent);store.set('kartlyo_compare',compare);updateCounts()}
