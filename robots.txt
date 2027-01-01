@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iammaliksaif2.github.io/kartlyo-store/sitemap.xml
