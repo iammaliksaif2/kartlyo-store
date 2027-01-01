@@ -157,3 +157,19 @@ body.retail{background:#eaeded}
  .rail .card{flex-basis:196px}
  .retail-hero h1{font-size:34px}.retail-hero p{font-size:16px}
 }
+
+/* Amazon-level upgrade 2027-01-01 */
+.icon-btn{position:relative;background:none;border:0;color:#fff;cursor:pointer;font:inherit;padding:6px}
+.badge-count{position:absolute;top:-4px;right:-6px;background:#f59e0b;color:#111;border-radius:999px;font-size:11px;font-weight:700;padding:1px 6px}
+.suggest{position:absolute;top:100%;left:0;right:0;background:#fff;color:#111;border-radius:0 0 10px 10px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:60;overflow:hidden}
+.suggest button{display:block;width:100%;text-align:left;background:#fff;border:0;padding:10px 14px;cursor:pointer}
+.suggest button:hover{background:#fef3c7}.header-search{position:relative}
+.card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.card-actions button,.card-actions a{flex:1;text-align:center;border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:7px 8px;font-size:13px;cursor:pointer;text-decoration:none;color:#111}
+.card-actions .add{background:#f7ca00;border-color:#f7ca00;font-weight:700}.wish.on{background:#fee2e2!important}
+.drawer{position:fixed;top:0;right:-440px;width:min(400px,92vw);height:100dvh;background:#fff;z-index:100;box-shadow:-8px 0 30px rgba(0,0,0,.3);transition:right .25s;padding:18px;overflow:auto;color:#111}
+.drawer.open{right:0}.drawer-item{display:flex;gap:10px;border-bottom:1px solid #eee;padding:10px 0}.drawer-item img{width:64px;height:80px;object-fit:cover;border-radius:8px}
+.compare-bar{position:fixed;bottom:0;left:0;right:0;background:#131921;color:#fff;padding:10px;z-index:90;display:none;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.compare-bar.show{display:flex}.rail{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px}.rail>*{min-width:220px;max-width:220px}
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:24px auto}.pdp img.main{width:100%;border-radius:14px}
+@media(max-width:768px){.pdp{grid-template-columns:1fr}.rail>*{min-width:170px;max-width:170px}}
