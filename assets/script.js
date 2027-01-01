@@ -23,3 +23,15 @@ function openModal(id){const p=PRODUCTS.find(x=>x.id===id);document.getElementBy
 function closeModal(){document.getElementById('modal').classList.remove('open');}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
 render();
+function syncSearch(value,fromShop){
+  const top=document.getElementById('searchTop'),shop=document.getElementById('search');
+  if(top&&!fromShop&&shop)shop.value=value;
+  if(top&&fromShop)top.value=value;
+  render();
+}
+function headerSearch(e){e.preventDefault();syncSearch(document.getElementById('searchTop').value);document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false;}
+(function initRails(){
+  const deals=document.getElementById('dealGrid'),best=document.getElementById('bestGrid');
+  if(deals)deals.innerHTML=PRODUCTS.filter(p=>p.deal).map(card).join('');
+  if(best)best.innerHTML=PRODUCTS.filter(p=>p.best_seller).map(card).join('');
+})();

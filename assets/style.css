@@ -102,3 +102,58 @@ img,video{max-width:100%}
 .tile-btn:hover,.tile-btn:focus-visible{background:var(--accent);color:#111;outline:3px solid rgba(255,255,255,.65);outline-offset:2px}
 @media(max-width:768px){.tile{min-height:190px}.tile-body{padding:16px}.tile-body h3{font-size:18px}.tile-body p{font-size:13px}.tile-btn{padding:9px 15px;font-size:14px}}
 @media(max-width:480px){.tile{min-height:180px}.tile-body .ic{font-size:24px}}
+
+/* Amazon-inspired retail structure, original Kartlyo branding 2027-01-01 */
+body.retail{background:#eaeded}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.utility-header{position:sticky;top:0;z-index:60;background:#131921;color:#fff;border:0;backdrop-filter:none}
+.utility-inner{max-width:1500px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 16px}
+.retail-logo{color:#fff;line-height:.95;flex:none;padding:6px 8px;border:1px solid transparent;border-radius:3px}
+.retail-logo:hover{border-color:#fff}.retail-logo small{display:block;font-size:11px;font-weight:600;color:#f3a847;letter-spacing:.12em;text-transform:uppercase}
+.header-search{flex:1;display:flex;min-width:0;background:#fff;border-radius:5px;overflow:hidden;border:3px solid transparent}
+.header-search:focus-within{border-color:#f59e0b}
+.header-search input{flex:1;min-width:0;border:0;padding:12px 14px;font-size:16px;outline:0}
+.header-search button{flex:none;width:52px;border:0;background:#febd69;font-size:24px;cursor:pointer}
+.header-search button:hover{background:#f3a847}
+.utility-nav{display:flex;gap:4px;flex:none}.utility-nav a{color:#fff;padding:7px 9px;border:1px solid transparent;border-radius:3px;font-weight:800;font-size:14px;line-height:1.15}
+.utility-nav a:hover{border-color:#fff}.utility-nav small{display:block;font-weight:500;font-size:11px;color:#d5dbdb}
+.category-strip{background:#232f3e;display:flex;align-items:center;gap:2px;padding:4px 14px;overflow-x:auto;scrollbar-width:none}
+.category-strip::-webkit-scrollbar{display:none}
+.category-strip button,.category-strip a{flex:none;background:none;border:1px solid transparent;color:#fff;font:600 14px inherit;padding:7px 10px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.category-strip button:hover,.category-strip a:hover{border-color:#fff}
+.retail-hero{position:relative;padding:0;min-height:380px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(19,25,33,.92) 0%,rgba(19,25,33,.72) 48%,rgba(19,25,33,.08) 100%),url('images/tech.webp') center/cover}
+.hero-copy{padding-top:54px;padding-bottom:120px}.hero-kicker{color:#febd69;font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.retail-hero h1{font-size:clamp(36px,5.5vw,64px);line-height:1.03;margin:0 0 14px}.retail-hero p{font-size:19px;max-width:650px;color:#f3f4f6}
+.overlap-row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:-92px}
+.overlap-card{background:#fff;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:10px;min-width:0}
+.overlap-card h3{margin:0;font-size:21px}.overlap-card img{width:100%;height:210px;object-fit:cover}
+.overlap-card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.shop-link{align-self:flex-start;background:none;border:0;padding:0;color:#007185;font:700 15px inherit;cursor:pointer}.shop-link:hover{color:#c7511f;text-decoration:underline}
+.rail-section{padding:30px 0 8px}.rail-section.alt{padding-bottom:26px}
+.section-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.section-head a{color:#007185;font-weight:700}.section-head a:hover{color:#c7511f;text-decoration:underline}
+.rail{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.rail .card{flex:0 0 260px;scroll-snap-align:start}
+#categories,#shop{background:#eaeded}
+.back-top{display:block;width:100%;border:0;background:#37475a;color:#fff;padding:16px;font:700 15px inherit;cursor:pointer}
+.back-top:hover{background:#485769}
+.deep-footer{background:#232f3e;margin-top:0;padding:42px 0 0}
+.footer-brand{border-top:1px solid #3a4553;margin-top:34px;padding:26px 16px 8px;text-align:center;color:#fff}
+.footer-brand .logo{color:#fff}.footer-brand p{color:#d5dbdb;margin:6px 0 0}
+.footer-legal{text-align:center;padding:12px 16px 24px;color:#d5dbdb;font-size:14px}
+@media(max-width:1024px){.overlap-row{grid-template-columns:repeat(2,minmax(0,1fr))}.utility-nav a:nth-child(3){display:none}}
+@media(max-width:768px){
+ .utility-inner{flex-wrap:wrap;gap:8px;padding:10px 12px}
+ .header-search{order:3;flex-basis:100%}
+ .utility-nav{margin-left:auto}.utility-nav a{padding:6px}.utility-nav small{display:none}
+ .retail-hero{min-height:340px}.hero-copy{padding-top:38px;padding-bottom:104px}
+ .overlap-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-78px}
+ .overlap-card{padding:14px}.overlap-card h3{font-size:18px}.overlap-card img{height:150px}
+ .rail .card{flex-basis:220px}
+}
+@media(max-width:480px){
+ .retail-logo{font-size:24px}.utility-nav a{font-size:13px}
+ .overlap-row{grid-template-columns:1fr 1fr;gap:10px}
+ .overlap-card img{height:112px}.overlap-card p{display:none}
+ .rail .card{flex-basis:196px}
+ .retail-hero h1{font-size:34px}.retail-hero p{font-size:16px}
+}
