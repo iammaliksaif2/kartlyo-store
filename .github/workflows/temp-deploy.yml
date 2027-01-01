@@ -1,0 +1,36 @@
+name: Temp deploy Kartlyo responsive
+on:
+  push:
+    paths:
+      - 'kartlyo-store.zip'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip, remove zip and this workflow, commit
+        run: |
+          set -e
+          rm -rf /tmp/kartlyo
+          mkdir -p /tmp/kartlyo
+          unzip -q -o kartlyo-store.zip -d /tmp/kartlyo
+          echo 'Zip contents:'
+          find /tmp/kartlyo -maxdepth 3 -print | sort
+          src=/tmp/kartlyo
+          count=$(find /tmp/kartlyo -mindepth 1 -maxdepth 1 ! -name '__MACOSX' | wc -l)
+          if [ "$count" -eq 1 ]; then
+            only=$(find /tmp/kartlyo -mindepth 1 -maxdepth 1 ! -name '__MACOSX')
+            if [ -d "$only" ] && [ -f "$only/index.html" ]; then src="$only"; fi
+          fi
+          cp -a "$src"/. .
+          rm -rf __MACOSX
+          rm -f kartlyo-store.zip .github/workflows/temp-deploy.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Deploy Kartlyo responsive CSS' || echo 'No changes to commit'
+          git push
