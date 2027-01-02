@@ -173,3 +173,5 @@ body.retail{background:#eaeded}
 .compare-bar.show{display:flex}.rail{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px}.rail>*{min-width:220px;max-width:220px}
 .pdp{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:24px auto}.pdp img.main{width:100%;border-radius:14px}
 @media(max-width:768px){.pdp{grid-template-columns:1fr}.rail>*{min-width:170px;max-width:170px}}
+
+.product-links{list-style:none;padding:0;margin:16px 0 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px}.product-links a{color:#0f4c81;text-decoration:none;font-size:14px}.product-links a:hover{text-decoration:underline}@media(max-width:900px){.product-links{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.product-links{grid-template-columns:1fr}}
